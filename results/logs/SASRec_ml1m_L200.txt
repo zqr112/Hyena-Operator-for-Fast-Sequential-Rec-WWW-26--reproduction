@@ -1,0 +1,81 @@
+INFO:root:Namespace(model_name='SASRec', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-17 16:29:11 ---------------------------------------------
+INFO:root:
+===================================
+ Arguments          | Values       
+===================================
+ batch_size         | 128         
+ data_appendix      |             
+ dataset            | MovieLens_1M
+ dropout            | 0.2         
+ early_stop         | 10          
+ emb_size           | 64          
+ epoch              | 15          
+ eval_batch_size    | 256         
+ gpu                | 0           
+ history_max        | 200         
+ l2                 | 0           
+ lr                 | 0.0002      
+ main_metric        |             
+ num_heads          | 4           
+ num_layers         | 2           
+ num_neg            | 1           
+ num_workers        | 0           
+ optimizer          | Adam        
+ random_seed        | 0           
+ save_final_results | 1           
+ test_all           | 0           
+ topk               | 5,10,20,50  
+===================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data\MovieLens_1M\SeqReader.pkl
+INFO:root:#params: 273664
+INFO:root:SASRec(
+  (i_embeddings): Embedding(3417, 64)
+  (p_embeddings): Embedding(201, 64)
+  (transformer_block): ModuleList(
+    (0-1): 2 x TransformerLayer(
+      (masked_attn_head): MultiHeadAttention(
+        (q_linear): Linear(in_features=64, out_features=64, bias=True)
+        (k_linear): Linear(in_features=64, out_features=64, bias=True)
+        (v_linear): Linear(in_features=64, out_features=64, bias=True)
+      )
+      (layer_norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout1): Dropout(p=0.2, inplace=False)
+      (linear1): Linear(in_features=64, out_features=64, bias=True)
+      (linear2): Linear(in_features=64, out_features=64, bias=True)
+      (layer_norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout2): Dropout(p=0.2, inplace=False)
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0470,NDCG@5:0.0268,HR@10:0.1008,NDCG@10:0.0439,HR@20:0.1922,NDCG@20:0.0666,HR@50:0.5023,NDCG@50:0.1271)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.5025 [36.9 s]	dev=(HR@5:0.3070,NDCG@5:0.2062) [0.4 s] *
+INFO:root:Epoch 2     loss=0.3863 [23.6 s]	dev=(HR@5:0.3775,NDCG@5:0.2540) [0.3 s] *
+INFO:root:Epoch 3     loss=0.3263 [23.6 s]	dev=(HR@5:0.4389,NDCG@5:0.3082) [0.4 s] *
+INFO:root:Epoch 4     loss=0.2776 [23.9 s]	dev=(HR@5:0.5056,NDCG@5:0.3609) [0.3 s] *
+INFO:root:Epoch 5     loss=0.2446 [24.5 s]	dev=(HR@5:0.5437,NDCG@5:0.3921) [0.4 s] *
+INFO:root:Epoch 6     loss=0.2186 [23.9 s]	dev=(HR@5:0.5743,NDCG@5:0.4187) [0.3 s] *
+INFO:root:Epoch 7     loss=0.1971 [24.2 s]	dev=(HR@5:0.5911,NDCG@5:0.4376) [0.4 s] *
+INFO:root:Epoch 8     loss=0.1833 [23.9 s]	dev=(HR@5:0.6043,NDCG@5:0.4487) [0.3 s] *
+INFO:root:Epoch 9     loss=0.1695 [23.9 s]	dev=(HR@5:0.6127,NDCG@5:0.4593) [0.4 s] *
+INFO:root:Epoch 10    loss=0.1598 [23.7 s]	dev=(HR@5:0.6237,NDCG@5:0.4648) [0.4 s] *
+INFO:root:Epoch 11    loss=0.1499 [23.7 s]	dev=(HR@5:0.6328,NDCG@5:0.4739) [0.3 s] *
+INFO:root:Epoch 12    loss=0.1434 [23.9 s]	dev=(HR@5:0.6325,NDCG@5:0.4778) [0.3 s] *
+INFO:root:Epoch 13    loss=0.1353 [23.7 s]	dev=(HR@5:0.6343,NDCG@5:0.4820) [0.3 s] *
+INFO:root:Epoch 14    loss=0.1298 [23.6 s]	dev=(HR@5:0.6402,NDCG@5:0.4859) [0.3 s] *
+INFO:root:Epoch 15    loss=0.1236 [23.5 s]	dev=(HR@5:0.6407,NDCG@5:0.4894) [0.4 s] *
+INFO:root:
+Best Iter(dev)=   15	 dev=(HR@5:0.6407,NDCG@5:0.4894) [376.3 s] 
+INFO:root:Load model from D:\机器学习理论课大作业\results\models\SASRec_ml1m_L200
+INFO:root:
+Dev  After Training: (HR@5:0.6407,NDCG@5:0.4894,HR@10:0.7629,NDCG@10:0.5291,HR@20:0.8690,NDCG@20:0.5559,HR@50:0.9614,NDCG@50:0.5745)
+INFO:root:
+Test After Training: (HR@5:0.6212,NDCG@5:0.4711,HR@10:0.7399,NDCG@10:0.5096,HR@20:0.8464,NDCG@20:0.5367,HR@50:0.9578,NDCG@50:0.5591)
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\SASRec_ml1m_L200\rec-SASRec-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\SASRec_ml1m_L200\rec-SASRec-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-17 16:35:37 ---------------------------------------------

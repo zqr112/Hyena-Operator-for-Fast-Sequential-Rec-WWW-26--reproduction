@@ -1,0 +1,77 @@
+INFO:root:Namespace(model_name='HyenaRec', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-17 17:28:16 ---------------------------------------------
+INFO:root:
+===========================================
+ Arguments          | Values               
+===========================================
+ batch_size         | 128                 
+ conv_mode          | direct              
+ data_appendix      |                     
+ dataset            | Grocery_and_Gourm...
+ dropout            | 0.2                 
+ early_stop         | 10                  
+ emb_size           | 64                  
+ epoch              | 1                   
+ eval_batch_size    | 256                 
+ gpu                | 0                   
+ history_max        | 50                  
+ kernel_len         | 0                   
+ kernel_norm        | none                
+ kernel_param       | legendre            
+ l2                 | 0                   
+ loss_type          | ce                  
+ lr                 | 0.001               
+ main_metric        |                     
+ num_layers         | 2                   
+ num_neg            | 1                   
+ num_workers        | 0                   
+ optimizer          | Adam                
+ order              | 2                   
+ poly_order         | 16                  
+ random_seed        | 0                   
+ save_final_results | 1                   
+ test_all           | 1                   
+ topk               | 5,10,20,50          
+===========================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data\Grocery_and_Gourmet_Food\SeqReader.pkl
+INFO:root:#params: 649792
+INFO:root:HyenaRec(
+  (i_embeddings): Embedding(8714, 64)
+  (p_embeddings): Embedding(51, 64)
+  (blocks): ModuleList(
+    (0-1): 2 x HyenaBlock(
+      (in_proj): Linear(in_features=64, out_features=192, bias=True)
+      (short_lin): ModuleList(
+        (0-1): 2 x Linear(in_features=64, out_features=64, bias=True)
+      )
+      (short_gate): ModuleList(
+        (0-1): 2 x Linear(in_features=64, out_features=64, bias=True)
+      )
+      (short_conv): ModuleList(
+        (0-1): 2 x Conv1d(64, 64, kernel_size=(3,), stride=(1,), padding=(2,), groups=64)
+      )
+      (coef): ParameterList(
+          (0): Parameter containing: [torch.float32 of size 64x16 (cuda:0)]
+          (1): Parameter containing: [torch.float32 of size 64x16 (cuda:0)]
+      )
+      (out_proj): Linear(in_features=64, out_features=64, bias=True)
+      (norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (ffn1): Linear(in_features=64, out_features=64, bias=True)
+      (ffn2): Linear(in_features=64, out_features=64, bias=True)
+      (dropout): Dropout(p=0.2, inplace=False)
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0002,NDCG@5:0.0002,HR@10:0.0005,NDCG@10:0.0003,HR@20:0.0015,NDCG@20:0.0005,HR@50:0.0048,NDCG@50:0.0012)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=7.7300 [71.2 s]	dev=(HR@5:0.0471,NDCG@5:0.0302) [3.9 s] *
+INFO:root:
+Best Iter(dev)=    1	 dev=(HR@5:0.0471,NDCG@5:0.0302) [75.2 s] 
+INFO:root:Load model from D:\机器学习理论课大作业\results\models\smoke_ce
+INFO:root:
+Dev  After Training: (HR@5:0.0471,NDCG@5:0.0302,HR@10:0.0738,NDCG@10:0.0389,HR@20:0.1127,NDCG@20:0.0487,HR@50:0.1894,NDCG@50:0.0637)
+INFO:root:
+Test After Training: (HR@5:0.0377,NDCG@5:0.0238,HR@10:0.0586,NDCG@10:0.0305,HR@20:0.0864,NDCG@20:0.0375,HR@50:0.1506,NDCG@50:0.0501)
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\smoke_ce\rec-HyenaRec-dev.csv

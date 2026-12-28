@@ -1,0 +1,7 @@
+# 环境依赖（Python 3.10.11 实测）
+# torch 的 cu121 wheel 需走官方源：
+#   pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cu121
+torch==2.2.2
+numpy==1.26.4
+pandas==2.0.3
+matplotlib==3.10.9

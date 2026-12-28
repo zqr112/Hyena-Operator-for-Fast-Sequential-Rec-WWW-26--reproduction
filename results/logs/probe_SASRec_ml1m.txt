@@ -1,0 +1,58 @@
+INFO:root:Namespace(model_name='SASRec', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-16 23:37:10 ---------------------------------------------
+INFO:root:
+===================================
+ Arguments          | Values       
+===================================
+ batch_size         | 128         
+ data_appendix      |             
+ dataset            | MovieLens_1M
+ dropout            | 0.2         
+ early_stop         | 10          
+ emb_size           | 64          
+ epoch              | 2           
+ eval_batch_size    | 256         
+ gpu                | 0           
+ history_max        | 200         
+ l2                 | 0           
+ lr                 | 0.001       
+ main_metric        |             
+ num_heads          | 4           
+ num_layers         | 2           
+ num_neg            | 1           
+ num_workers        | 0           
+ optimizer          | Adam        
+ random_seed        | 0           
+ save_final_results | 1           
+ test_all           | 0           
+ topk               | 5,10,20,50  
+===================================
+INFO:root:Device: cuda
+INFO:root:Reading data from "../data", dataset = "MovieLens_1M" 
+INFO:root:Counting dataset statistics...
+INFO:root:"# user": 6040, "# item": 3416, "# entry": 999611
+INFO:root:Appending history info...
+INFO:root:Save corpus to ../data\MovieLens_1M\SeqReader.pkl
+INFO:root:#params: 273664
+INFO:root:SASRec(
+  (i_embeddings): Embedding(3417, 64)
+  (p_embeddings): Embedding(201, 64)
+  (transformer_block): ModuleList(
+    (0-1): 2 x TransformerLayer(
+      (masked_attn_head): MultiHeadAttention(
+        (q_linear): Linear(in_features=64, out_features=64, bias=True)
+        (k_linear): Linear(in_features=64, out_features=64, bias=True)
+        (v_linear): Linear(in_features=64, out_features=64, bias=True)
+      )
+      (layer_norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout1): Dropout(p=0.2, inplace=False)
+      (linear1): Linear(in_features=64, out_features=64, bias=True)
+      (linear2): Linear(in_features=64, out_features=64, bias=True)
+      (layer_norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout2): Dropout(p=0.2, inplace=False)
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0469,NDCG@5:0.0268,HR@10:0.1005,NDCG@10:0.0438,HR@20:0.1934,NDCG@20:0.0669,HR@50:0.5018,NDCG@50:0.1270)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.2014 [543.3 s]	dev=(HR@5:0.6235,NDCG@5:0.4522) [1.4 s] *

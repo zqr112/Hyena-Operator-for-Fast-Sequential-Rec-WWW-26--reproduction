@@ -1,0 +1,95 @@
+INFO:root:Namespace(model_name='ContraRec', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-17 09:24:36 ---------------------------------------------
+INFO:root:
+===================================
+ Arguments          | Values       
+===================================
+ batch_size         | 128         
+ beta_a             | 3           
+ beta_b             | 3           
+ ccc_temp           | 0.2         
+ ctc_temp           | 1           
+ data_appendix      |             
+ dataset            | MovieLens_1M
+ dropout            | 0.2         
+ early_stop         | 10          
+ emb_size           | 64          
+ encoder            | BERT4Rec    
+ epoch              | 100         
+ eval_batch_size    | 256         
+ gamma              | 1           
+ gpu                | 0           
+ history_max        | 50          
+ l2                 | 0           
+ lr                 | 0.0002      
+ main_metric        |             
+ num_neg            | 1           
+ num_workers        | 0           
+ optimizer          | Adam        
+ random_seed        | 2           
+ save_final_results | 1           
+ test_all           | 0           
+ topk               | 5,10,20,50  
+===================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data\MovieLens_1M\SeqReader.pkl
+INFO:root:#params: 264128
+INFO:root:ContraRec(
+  (i_embeddings): Embedding(3418, 64)
+  (encoder): BERT4RecEncoder(
+    (p_embeddings): Embedding(51, 64)
+    (transformer_block): ModuleList(
+      (0-1): 2 x TransformerLayer(
+        (masked_attn_head): MultiHeadAttention(
+          (q_linear): Linear(in_features=64, out_features=64, bias=True)
+          (k_linear): Linear(in_features=64, out_features=64, bias=True)
+          (v_linear): Linear(in_features=64, out_features=64, bias=True)
+        )
+        (layer_norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+        (dropout1): Dropout(p=0, inplace=False)
+        (linear1): Linear(in_features=64, out_features=64, bias=True)
+        (linear2): Linear(in_features=64, out_features=64, bias=True)
+        (layer_norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+        (dropout2): Dropout(p=0, inplace=False)
+      )
+    )
+  )
+  (ccc_loss): ContraLoss()
+)
+INFO:root:Test Before Training: (HR@5:0.0525,NDCG@5:0.0308,HR@10:0.1030,NDCG@10:0.0469,HR@20:0.2018,NDCG@20:0.0716,HR@50:0.4964,NDCG@50:0.1292)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=1.1112 [68.8 s]	dev=(HR@5:0.4326,NDCG@5:0.3167) [0.4 s] *
+INFO:root:Epoch 2     loss=0.9261 [61.4 s]	dev=(HR@5:0.5724,NDCG@5:0.4258) [0.3 s] *
+INFO:root:Epoch 3     loss=0.7775 [60.3 s]	dev=(HR@5:0.6063,NDCG@5:0.4534) [0.4 s] *
+INFO:root:Epoch 4     loss=0.6873 [64.6 s]	dev=(HR@5:0.6220,NDCG@5:0.4692) [0.4 s] *
+INFO:root:Epoch 5     loss=0.6275 [66.1 s]	dev=(HR@5:0.6341,NDCG@5:0.4803) [0.4 s] *
+INFO:root:Epoch 6     loss=0.5877 [71.5 s]	dev=(HR@5:0.6412,NDCG@5:0.4844) [0.5 s] *
+INFO:root:Epoch 7     loss=0.5574 [82.7 s]	dev=(HR@5:0.6454,NDCG@5:0.4895) [0.9 s] *
+INFO:root:Epoch 8     loss=0.5363 [73.5 s]	dev=(HR@5:0.6454,NDCG@5:0.4906) [0.5 s] *
+INFO:root:Epoch 9     loss=0.5180 [71.5 s]	dev=(HR@5:0.6498,NDCG@5:0.4901) [0.4 s]
+INFO:root:Epoch 10    loss=0.5040 [71.3 s]	dev=(HR@5:0.6485,NDCG@5:0.4931) [0.4 s] *
+INFO:root:Epoch 11    loss=0.4939 [67.1 s]	dev=(HR@5:0.6512,NDCG@5:0.4964) [0.8 s] *
+INFO:root:Epoch 12    loss=0.4846 [59.4 s]	dev=(HR@5:0.6525,NDCG@5:0.4966) [0.4 s] *
+INFO:root:Epoch 13    loss=0.4763 [58.3 s]	dev=(HR@5:0.6381,NDCG@5:0.4842) [0.4 s]
+INFO:root:Epoch 14    loss=0.4686 [59.8 s]	dev=(HR@5:0.6437,NDCG@5:0.4915) [0.4 s]
+INFO:root:Epoch 15    loss=0.4646 [59.3 s]	dev=(HR@5:0.6417,NDCG@5:0.4876) [0.3 s]
+INFO:root:Epoch 16    loss=0.4593 [58.2 s]	dev=(HR@5:0.6351,NDCG@5:0.4848) [0.3 s]
+INFO:root:Epoch 17    loss=0.4525 [58.0 s]	dev=(HR@5:0.6348,NDCG@5:0.4864) [0.3 s]
+INFO:root:Epoch 18    loss=0.4506 [58.3 s]	dev=(HR@5:0.6371,NDCG@5:0.4894) [0.4 s]
+INFO:root:Epoch 19    loss=0.4458 [58.3 s]	dev=(HR@5:0.6442,NDCG@5:0.4884) [0.3 s]
+INFO:root:Epoch 20    loss=0.4428 [58.8 s]	dev=(HR@5:0.6447,NDCG@5:0.4902) [0.3 s]
+INFO:root:Epoch 21    loss=0.4405 [59.4 s]	dev=(HR@5:0.6475,NDCG@5:0.4927) [0.3 s]
+INFO:root:Early stop at 21 based on dev result.
+INFO:root:
+Best Iter(dev)=   12	 dev=(HR@5:0.6525,NDCG@5:0.4966) [1356.5 s] 
+INFO:root:Load model from D:\机器学习理论课大作业\results\models\ContraRec_ml1m_s2.pt
+INFO:root:
+Dev  After Training: (HR@5:0.6525,NDCG@5:0.4966,HR@10:0.7674,NDCG@10:0.5341,HR@20:0.8558,NDCG@20:0.5566,HR@50:0.9465,NDCG@50:0.5748)
+INFO:root:
+Test After Training: (HR@5:0.6187,NDCG@5:0.4685,HR@10:0.7416,NDCG@10:0.5083,HR@20:0.8300,NDCG@20:0.5307,HR@50:0.9295,NDCG@50:0.5508)
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\ContraRec_ml1m_s2\rec-ContraRec-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\ContraRec_ml1m_s2\rec-ContraRec-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-17 09:47:19 ---------------------------------------------

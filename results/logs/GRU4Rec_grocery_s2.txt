@@ -1,0 +1,82 @@
+INFO:root:Namespace(model_name='GRU4Rec', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-17 02:52:30 ---------------------------------------------
+INFO:root:
+===========================================
+ Arguments          | Values               
+===========================================
+ batch_size         | 128                 
+ data_appendix      |                     
+ dataset            | Grocery_and_Gourm...
+ dropout            | 0.2                 
+ early_stop         | 10                  
+ emb_size           | 64                  
+ epoch              | 100                 
+ eval_batch_size    | 256                 
+ gpu                | 0                   
+ hidden_size        | 64                  
+ history_max        | 50                  
+ l2                 | 0                   
+ lr                 | 0.001               
+ main_metric        |                     
+ num_neg            | 1                   
+ num_workers        | 0                   
+ optimizer          | Adam                
+ random_seed        | 2                   
+ save_final_results | 1                   
+ test_all           | 0                   
+ topk               | 5,10,20,50          
+===========================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data\Grocery_and_Gourmet_Food\SeqReader.pkl
+INFO:root:#params: 586816
+INFO:root:GRU4Rec(
+  (i_embeddings): Embedding(8714, 64)
+  (rnn): GRU(64, 64, batch_first=True)
+  (out): Linear(in_features=64, out_features=64, bias=True)
+)
+INFO:root:Test Before Training: (HR@5:0.0505,NDCG@5:0.0292,HR@10:0.0954,NDCG@10:0.0436,HR@20:0.1944,NDCG@20:0.0683,HR@50:0.4889,NDCG@50:0.1257)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.4772 [36.1 s]	dev=(HR@5:0.2971,NDCG@5:0.1995) [0.8 s] *
+INFO:root:Epoch 2     loss=0.4020 [24.0 s]	dev=(HR@5:0.3317,NDCG@5:0.2213) [0.8 s] *
+INFO:root:Epoch 3     loss=0.3713 [23.6 s]	dev=(HR@5:0.3519,NDCG@5:0.2428) [0.9 s] *
+INFO:root:Epoch 4     loss=0.3481 [23.1 s]	dev=(HR@5:0.3560,NDCG@5:0.2431) [0.9 s] *
+INFO:root:Epoch 5     loss=0.3250 [22.9 s]	dev=(HR@5:0.3781,NDCG@5:0.2625) [0.8 s] *
+INFO:root:Epoch 6     loss=0.3034 [22.9 s]	dev=(HR@5:0.3667,NDCG@5:0.2545) [0.8 s]
+INFO:root:Epoch 7     loss=0.2835 [22.6 s]	dev=(HR@5:0.3746,NDCG@5:0.2597) [0.8 s]
+INFO:root:Epoch 8     loss=0.2631 [22.7 s]	dev=(HR@5:0.3787,NDCG@5:0.2631) [0.8 s] *
+INFO:root:Epoch 9     loss=0.2481 [22.9 s]	dev=(HR@5:0.3748,NDCG@5:0.2643) [0.8 s] *
+INFO:root:Epoch 10    loss=0.2281 [23.9 s]	dev=(HR@5:0.3827,NDCG@5:0.2715) [0.8 s] *
+INFO:root:Epoch 11    loss=0.2153 [23.0 s]	dev=(HR@5:0.3896,NDCG@5:0.2793) [0.8 s] *
+INFO:root:Epoch 12    loss=0.2036 [23.2 s]	dev=(HR@5:0.3853,NDCG@5:0.2763) [0.8 s]
+INFO:root:Epoch 13    loss=0.1922 [22.8 s]	dev=(HR@5:0.3770,NDCG@5:0.2698) [0.9 s]
+INFO:root:Epoch 14    loss=0.1813 [23.4 s]	dev=(HR@5:0.3819,NDCG@5:0.2722) [0.9 s]
+INFO:root:Epoch 15    loss=0.1747 [24.4 s]	dev=(HR@5:0.3852,NDCG@5:0.2758) [1.0 s]
+INFO:root:Epoch 16    loss=0.1662 [23.3 s]	dev=(HR@5:0.3790,NDCG@5:0.2737) [0.8 s]
+INFO:root:Epoch 17    loss=0.1588 [22.9 s]	dev=(HR@5:0.3835,NDCG@5:0.2766) [0.8 s]
+INFO:root:Epoch 18    loss=0.1537 [23.2 s]	dev=(HR@5:0.3840,NDCG@5:0.2762) [0.8 s]
+INFO:root:Epoch 19    loss=0.1485 [23.3 s]	dev=(HR@5:0.3886,NDCG@5:0.2804) [1.0 s] *
+INFO:root:Epoch 20    loss=0.1416 [23.1 s]	dev=(HR@5:0.3834,NDCG@5:0.2801) [0.8 s]
+INFO:root:Epoch 21    loss=0.1376 [23.2 s]	dev=(HR@5:0.3911,NDCG@5:0.2860) [0.9 s] *
+INFO:root:Epoch 22    loss=0.1328 [23.7 s]	dev=(HR@5:0.3876,NDCG@5:0.2814) [0.9 s]
+INFO:root:Epoch 23    loss=0.1272 [23.9 s]	dev=(HR@5:0.3874,NDCG@5:0.2822) [0.8 s]
+INFO:root:Epoch 24    loss=0.1225 [23.6 s]	dev=(HR@5:0.3853,NDCG@5:0.2797) [0.9 s]
+INFO:root:Epoch 25    loss=0.1196 [24.7 s]	dev=(HR@5:0.3827,NDCG@5:0.2781) [0.9 s]
+INFO:root:Epoch 26    loss=0.1162 [24.6 s]	dev=(HR@5:0.3928,NDCG@5:0.2857) [0.8 s]
+INFO:root:Epoch 27    loss=0.1132 [23.5 s]	dev=(HR@5:0.3856,NDCG@5:0.2810) [0.8 s]
+INFO:root:Epoch 28    loss=0.1097 [23.4 s]	dev=(HR@5:0.3896,NDCG@5:0.2856) [0.9 s]
+INFO:root:Epoch 29    loss=0.1056 [24.5 s]	dev=(HR@5:0.3866,NDCG@5:0.2827) [0.9 s]
+INFO:root:Epoch 30    loss=0.1030 [22.7 s]	dev=(HR@5:0.3856,NDCG@5:0.2816) [0.7 s]
+INFO:root:Early stop at 30 based on dev result.
+INFO:root:
+Best Iter(dev)=   21	 dev=(HR@5:0.3911,NDCG@5:0.2860) [740.8 s] 
+INFO:root:Load model from D:\机器学习理论课大作业\results\models\GRU4Rec_grocery_s2.pt
+INFO:root:
+Dev  After Training: (HR@5:0.3911,NDCG@5:0.2860,HR@10:0.4952,NDCG@10:0.3196,HR@20:0.6158,NDCG@20:0.3500,HR@50:0.8179,NDCG@50:0.3898)
+INFO:root:
+Test After Training: (HR@5:0.3432,NDCG@5:0.2459,HR@10:0.4493,NDCG@10:0.2802,HR@20:0.5714,NDCG@20:0.3109,HR@50:0.7879,NDCG@50:0.3537)
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\GRU4Rec_grocery_s2\rec-GRU4Rec-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\GRU4Rec_grocery_s2\rec-GRU4Rec-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-17 03:05:05 ---------------------------------------------

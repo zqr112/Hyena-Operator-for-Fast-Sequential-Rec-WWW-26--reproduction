@@ -1,0 +1,95 @@
+INFO:root:Namespace(model_name='ContraRec', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-17 04:10:21 ---------------------------------------------
+INFO:root:
+===========================================
+ Arguments          | Values               
+===========================================
+ batch_size         | 128                 
+ beta_a             | 3                   
+ beta_b             | 3                   
+ ccc_temp           | 0.2                 
+ ctc_temp           | 1                   
+ data_appendix      |                     
+ dataset            | Grocery_and_Gourm...
+ dropout            | 0.2                 
+ early_stop         | 10                  
+ emb_size           | 64                  
+ encoder            | BERT4Rec            
+ epoch              | 100                 
+ eval_batch_size    | 256                 
+ gamma              | 1                   
+ gpu                | 0                   
+ history_max        | 50                  
+ l2                 | 0                   
+ lr                 | 0.0002              
+ main_metric        |                     
+ num_neg            | 1                   
+ num_workers        | 0                   
+ optimizer          | Adam                
+ random_seed        | 1                   
+ save_final_results | 1                   
+ test_all           | 0                   
+ topk               | 5,10,20,50          
+===========================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data\Grocery_and_Gourmet_Food\SeqReader.pkl
+INFO:root:#params: 603136
+INFO:root:ContraRec(
+  (i_embeddings): Embedding(8715, 64)
+  (encoder): BERT4RecEncoder(
+    (p_embeddings): Embedding(51, 64)
+    (transformer_block): ModuleList(
+      (0-1): 2 x TransformerLayer(
+        (masked_attn_head): MultiHeadAttention(
+          (q_linear): Linear(in_features=64, out_features=64, bias=True)
+          (k_linear): Linear(in_features=64, out_features=64, bias=True)
+          (v_linear): Linear(in_features=64, out_features=64, bias=True)
+        )
+        (layer_norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+        (dropout1): Dropout(p=0, inplace=False)
+        (linear1): Linear(in_features=64, out_features=64, bias=True)
+        (linear2): Linear(in_features=64, out_features=64, bias=True)
+        (layer_norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+        (dropout2): Dropout(p=0, inplace=False)
+      )
+    )
+  )
+  (ccc_loss): ContraLoss()
+)
+INFO:root:Test Before Training: (HR@5:0.0499,NDCG@5:0.0298,HR@10:0.1012,NDCG@10:0.0462,HR@20:0.2011,NDCG@20:0.0711,HR@50:0.5057,NDCG@50:0.1305)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=1.0316 [69.9 s]	dev=(HR@5:0.2293,NDCG@5:0.1728) [0.9 s] *
+INFO:root:Epoch 2     loss=0.8724 [61.2 s]	dev=(HR@5:0.3177,NDCG@5:0.2435) [0.9 s] *
+INFO:root:Epoch 3     loss=0.7646 [57.9 s]	dev=(HR@5:0.3628,NDCG@5:0.2808) [0.9 s] *
+INFO:root:Epoch 4     loss=0.6878 [59.6 s]	dev=(HR@5:0.3902,NDCG@5:0.3043) [0.9 s] *
+INFO:root:Epoch 5     loss=0.6263 [59.6 s]	dev=(HR@5:0.4060,NDCG@5:0.3186) [0.9 s] *
+INFO:root:Epoch 6     loss=0.5781 [59.6 s]	dev=(HR@5:0.4207,NDCG@5:0.3307) [0.9 s] *
+INFO:root:Epoch 7     loss=0.5349 [59.2 s]	dev=(HR@5:0.4272,NDCG@5:0.3357) [0.9 s] *
+INFO:root:Epoch 8     loss=0.4998 [59.3 s]	dev=(HR@5:0.4300,NDCG@5:0.3378) [0.9 s] *
+INFO:root:Epoch 9     loss=0.4721 [58.6 s]	dev=(HR@5:0.4327,NDCG@5:0.3396) [0.9 s] *
+INFO:root:Epoch 10    loss=0.4477 [59.1 s]	dev=(HR@5:0.4323,NDCG@5:0.3393) [0.8 s]
+INFO:root:Epoch 11    loss=0.4276 [58.7 s]	dev=(HR@5:0.4331,NDCG@5:0.3402) [0.9 s] *
+INFO:root:Epoch 12    loss=0.4113 [59.7 s]	dev=(HR@5:0.4333,NDCG@5:0.3405) [0.9 s] *
+INFO:root:Epoch 13    loss=0.3990 [59.7 s]	dev=(HR@5:0.4298,NDCG@5:0.3378) [0.9 s]
+INFO:root:Epoch 14    loss=0.3877 [58.9 s]	dev=(HR@5:0.4330,NDCG@5:0.3404) [0.9 s]
+INFO:root:Epoch 15    loss=0.3763 [58.5 s]	dev=(HR@5:0.4321,NDCG@5:0.3393) [0.8 s]
+INFO:root:Epoch 16    loss=0.3696 [59.4 s]	dev=(HR@5:0.4276,NDCG@5:0.3367) [0.8 s]
+INFO:root:Epoch 17    loss=0.3624 [58.6 s]	dev=(HR@5:0.4305,NDCG@5:0.3376) [0.9 s]
+INFO:root:Epoch 18    loss=0.3579 [58.4 s]	dev=(HR@5:0.4251,NDCG@5:0.3345) [1.0 s]
+INFO:root:Epoch 19    loss=0.3526 [58.8 s]	dev=(HR@5:0.4267,NDCG@5:0.3351) [1.0 s]
+INFO:root:Epoch 20    loss=0.3492 [59.6 s]	dev=(HR@5:0.4265,NDCG@5:0.3343) [0.9 s]
+INFO:root:Epoch 21    loss=0.3462 [59.5 s]	dev=(HR@5:0.4229,NDCG@5:0.3320) [0.9 s]
+INFO:root:Early stop at 21 based on dev result.
+INFO:root:
+Best Iter(dev)=   12	 dev=(HR@5:0.4333,NDCG@5:0.3405) [1273.2 s] 
+INFO:root:Load model from D:\机器学习理论课大作业\results\models\ContraRec_grocery_s1.pt
+INFO:root:
+Dev  After Training: (HR@5:0.4333,NDCG@5:0.3405,HR@10:0.5176,NDCG@10:0.3678,HR@20:0.6232,NDCG@20:0.3943,HR@50:0.8125,NDCG@50:0.4316)
+INFO:root:
+Test After Training: (HR@5:0.3934,NDCG@5:0.2995,HR@10:0.4803,NDCG@10:0.3276,HR@20:0.5878,NDCG@20:0.3546,HR@50:0.7978,NDCG@50:0.3960)
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\ContraRec_grocery_s1\rec-ContraRec-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\ContraRec_grocery_s1\rec-ContraRec-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-17 04:31:48 ---------------------------------------------

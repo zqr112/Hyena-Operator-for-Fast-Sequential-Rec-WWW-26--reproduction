@@ -1,0 +1,103 @@
+INFO:root:Namespace(model_name='SASRec', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-17 07:03:54 ---------------------------------------------
+INFO:root:
+===================================
+ Arguments          | Values       
+===================================
+ batch_size         | 128         
+ data_appendix      |             
+ dataset            | MovieLens_1M
+ dropout            | 0.2         
+ early_stop         | 10          
+ emb_size           | 64          
+ epoch              | 100         
+ eval_batch_size    | 256         
+ gpu                | 0           
+ history_max        | 50          
+ l2                 | 0           
+ lr                 | 0.0002      
+ main_metric        |             
+ num_heads          | 4           
+ num_layers         | 2           
+ num_neg            | 1           
+ num_workers        | 0           
+ optimizer          | Adam        
+ random_seed        | 0           
+ save_final_results | 1           
+ test_all           | 0           
+ topk               | 5,10,20,50  
+===================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data\MovieLens_1M\SeqReader.pkl
+INFO:root:#params: 264064
+INFO:root:SASRec(
+  (i_embeddings): Embedding(3417, 64)
+  (p_embeddings): Embedding(51, 64)
+  (transformer_block): ModuleList(
+    (0-1): 2 x TransformerLayer(
+      (masked_attn_head): MultiHeadAttention(
+        (q_linear): Linear(in_features=64, out_features=64, bias=True)
+        (k_linear): Linear(in_features=64, out_features=64, bias=True)
+        (v_linear): Linear(in_features=64, out_features=64, bias=True)
+      )
+      (layer_norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout1): Dropout(p=0.2, inplace=False)
+      (linear1): Linear(in_features=64, out_features=64, bias=True)
+      (linear2): Linear(in_features=64, out_features=64, bias=True)
+      (layer_norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout2): Dropout(p=0.2, inplace=False)
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0531,NDCG@5:0.0301,HR@10:0.1028,NDCG@10:0.0461,HR@20:0.2114,NDCG@20:0.0731,HR@50:0.5157,NDCG@50:0.1323)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.5022 [31.4 s]	dev=(HR@5:0.3065,NDCG@5:0.2060) [0.4 s] *
+INFO:root:Epoch 2     loss=0.3878 [25.1 s]	dev=(HR@5:0.3603,NDCG@5:0.2432) [0.5 s] *
+INFO:root:Epoch 3     loss=0.3299 [25.4 s]	dev=(HR@5:0.4325,NDCG@5:0.3009) [0.4 s] *
+INFO:root:Epoch 4     loss=0.2822 [24.8 s]	dev=(HR@5:0.4975,NDCG@5:0.3558) [0.4 s] *
+INFO:root:Epoch 5     loss=0.2472 [25.1 s]	dev=(HR@5:0.5430,NDCG@5:0.3926) [0.4 s] *
+INFO:root:Epoch 6     loss=0.2188 [24.9 s]	dev=(HR@5:0.5732,NDCG@5:0.4222) [0.4 s] *
+INFO:root:Epoch 7     loss=0.1965 [24.7 s]	dev=(HR@5:0.5887,NDCG@5:0.4401) [0.4 s] *
+INFO:root:Epoch 8     loss=0.1817 [24.5 s]	dev=(HR@5:0.6081,NDCG@5:0.4564) [0.4 s] *
+INFO:root:Epoch 9     loss=0.1675 [24.7 s]	dev=(HR@5:0.6184,NDCG@5:0.4623) [0.3 s] *
+INFO:root:Epoch 10    loss=0.1579 [24.4 s]	dev=(HR@5:0.6288,NDCG@5:0.4707) [0.3 s] *
+INFO:root:Epoch 11    loss=0.1482 [24.7 s]	dev=(HR@5:0.6323,NDCG@5:0.4775) [0.4 s] *
+INFO:root:Epoch 12    loss=0.1420 [24.5 s]	dev=(HR@5:0.6391,NDCG@5:0.4831) [0.4 s] *
+INFO:root:Epoch 13    loss=0.1337 [24.8 s]	dev=(HR@5:0.6429,NDCG@5:0.4853) [0.4 s] *
+INFO:root:Epoch 14    loss=0.1287 [24.7 s]	dev=(HR@5:0.6477,NDCG@5:0.4906) [0.3 s] *
+INFO:root:Epoch 15    loss=0.1226 [24.6 s]	dev=(HR@5:0.6462,NDCG@5:0.4931) [0.3 s] *
+INFO:root:Epoch 16    loss=0.1183 [25.0 s]	dev=(HR@5:0.6483,NDCG@5:0.4937) [0.4 s] *
+INFO:root:Epoch 17    loss=0.1120 [24.8 s]	dev=(HR@5:0.6520,NDCG@5:0.4967) [0.4 s] *
+INFO:root:Epoch 18    loss=0.1107 [24.7 s]	dev=(HR@5:0.6475,NDCG@5:0.4972) [0.3 s] *
+INFO:root:Epoch 19    loss=0.1053 [24.4 s]	dev=(HR@5:0.6528,NDCG@5:0.4987) [0.4 s] *
+INFO:root:Epoch 20    loss=0.1017 [24.4 s]	dev=(HR@5:0.6490,NDCG@5:0.4959) [0.4 s]
+INFO:root:Epoch 21    loss=0.0978 [24.7 s]	dev=(HR@5:0.6498,NDCG@5:0.4957) [0.3 s]
+INFO:root:Epoch 22    loss=0.0963 [24.5 s]	dev=(HR@5:0.6425,NDCG@5:0.4922) [0.3 s]
+INFO:root:Epoch 23    loss=0.0930 [25.0 s]	dev=(HR@5:0.6483,NDCG@5:0.4953) [0.4 s]
+INFO:root:Epoch 24    loss=0.0894 [24.9 s]	dev=(HR@5:0.6490,NDCG@5:0.4975) [0.4 s]
+INFO:root:Epoch 25    loss=0.0870 [24.6 s]	dev=(HR@5:0.6510,NDCG@5:0.4964) [0.4 s]
+INFO:root:Epoch 26    loss=0.0867 [24.8 s]	dev=(HR@5:0.6495,NDCG@5:0.4972) [0.4 s]
+INFO:root:Epoch 27    loss=0.0843 [24.5 s]	dev=(HR@5:0.6518,NDCG@5:0.5003) [0.3 s] *
+INFO:root:Epoch 28    loss=0.0824 [24.5 s]	dev=(HR@5:0.6485,NDCG@5:0.4977) [0.4 s]
+INFO:root:Epoch 29    loss=0.0803 [24.5 s]	dev=(HR@5:0.6478,NDCG@5:0.4949) [0.4 s]
+INFO:root:Epoch 30    loss=0.0801 [24.3 s]	dev=(HR@5:0.6483,NDCG@5:0.4947) [0.5 s]
+INFO:root:Epoch 31    loss=0.0781 [24.3 s]	dev=(HR@5:0.6470,NDCG@5:0.4957) [0.3 s]
+INFO:root:Epoch 32    loss=0.0763 [24.5 s]	dev=(HR@5:0.6439,NDCG@5:0.4943) [0.3 s]
+INFO:root:Epoch 33    loss=0.0758 [24.9 s]	dev=(HR@5:0.6434,NDCG@5:0.4923) [0.3 s]
+INFO:root:Epoch 34    loss=0.0737 [25.0 s]	dev=(HR@5:0.6412,NDCG@5:0.4911) [0.3 s]
+INFO:root:Epoch 35    loss=0.0727 [24.7 s]	dev=(HR@5:0.6417,NDCG@5:0.4927) [0.3 s]
+INFO:root:Epoch 36    loss=0.0709 [25.1 s]	dev=(HR@5:0.6465,NDCG@5:0.4945) [0.4 s]
+INFO:root:Early stop at 36 based on dev result.
+INFO:root:
+Best Iter(dev)=   27	 dev=(HR@5:0.6518,NDCG@5:0.5003) [910.1 s] 
+INFO:root:Load model from D:\机器学习理论课大作业\results\models\SASRec_ml1m_s0.pt
+INFO:root:
+Dev  After Training: (HR@5:0.6518,NDCG@5:0.5003,HR@10:0.7752,NDCG@10:0.5402,HR@20:0.8709,NDCG@20:0.5645,HR@50:0.9589,NDCG@50:0.5821)
+INFO:root:
+Test After Training: (HR@5:0.6177,NDCG@5:0.4731,HR@10:0.7434,NDCG@10:0.5140,HR@20:0.8485,NDCG@20:0.5407,HR@50:0.9538,NDCG@50:0.5619)
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\SASRec_ml1m_s0\rec-SASRec-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\SASRec_ml1m_s0\rec-SASRec-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-17 07:19:12 ---------------------------------------------

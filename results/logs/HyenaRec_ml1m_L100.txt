@@ -1,0 +1,95 @@
+INFO:root:Namespace(model_name='HyenaRec', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-17 11:30:42 ---------------------------------------------
+INFO:root:
+===================================
+ Arguments          | Values       
+===================================
+ batch_size         | 128         
+ conv_mode          | direct      
+ data_appendix      |             
+ dataset            | MovieLens_1M
+ dropout            | 0.2         
+ early_stop         | 10          
+ emb_size           | 64          
+ epoch              | 15          
+ eval_batch_size    | 256         
+ gpu                | 0           
+ history_max        | 100         
+ kernel_len         | 0           
+ kernel_norm        | none        
+ kernel_param       | legendre    
+ l2                 | 0           
+ lr                 | 0.0002      
+ main_metric        |             
+ num_layers         | 2           
+ num_neg            | 1           
+ num_workers        | 0           
+ optimizer          | Adam        
+ order              | 2           
+ poly_order         | 32          
+ random_seed        | 0           
+ save_final_results | 1           
+ test_all           | 0           
+ topk               | 5,10,20,50  
+===================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data\MovieLens_1M\SeqReader.pkl
+INFO:root:#params: 318080
+INFO:root:HyenaRec(
+  (i_embeddings): Embedding(3417, 64)
+  (p_embeddings): Embedding(101, 64)
+  (blocks): ModuleList(
+    (0-1): 2 x HyenaBlock(
+      (in_proj): Linear(in_features=64, out_features=192, bias=True)
+      (short_lin): ModuleList(
+        (0-1): 2 x Linear(in_features=64, out_features=64, bias=True)
+      )
+      (short_gate): ModuleList(
+        (0-1): 2 x Linear(in_features=64, out_features=64, bias=True)
+      )
+      (short_conv): ModuleList(
+        (0-1): 2 x Conv1d(64, 64, kernel_size=(3,), stride=(1,), padding=(2,), groups=64)
+      )
+      (coef): ParameterList(
+          (0): Parameter containing: [torch.float32 of size 64x32 (cuda:0)]
+          (1): Parameter containing: [torch.float32 of size 64x32 (cuda:0)]
+      )
+      (out_proj): Linear(in_features=64, out_features=64, bias=True)
+      (norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (ffn1): Linear(in_features=64, out_features=64, bias=True)
+      (ffn2): Linear(in_features=64, out_features=64, bias=True)
+      (dropout): Dropout(p=0.2, inplace=False)
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0528,NDCG@5:0.0307,HR@10:0.0980,NDCG@10:0.0451,HR@20:0.2053,NDCG@20:0.0720,HR@50:0.5012,NDCG@50:0.1294)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.5035 [27.1 s]	dev=(HR@5:0.3061,NDCG@5:0.2054) [0.3 s] *
+INFO:root:Epoch 2     loss=0.3943 [21.5 s]	dev=(HR@5:0.3406,NDCG@5:0.2273) [0.3 s] *
+INFO:root:Epoch 3     loss=0.3374 [21.0 s]	dev=(HR@5:0.4341,NDCG@5:0.3026) [0.3 s] *
+INFO:root:Epoch 4     loss=0.2835 [21.7 s]	dev=(HR@5:0.4906,NDCG@5:0.3486) [0.3 s] *
+INFO:root:Epoch 5     loss=0.2492 [18.9 s]	dev=(HR@5:0.5402,NDCG@5:0.3899) [0.3 s] *
+INFO:root:Epoch 6     loss=0.2210 [20.7 s]	dev=(HR@5:0.5603,NDCG@5:0.4092) [0.3 s] *
+INFO:root:Epoch 7     loss=0.1982 [21.2 s]	dev=(HR@5:0.5884,NDCG@5:0.4365) [0.2 s] *
+INFO:root:Epoch 8     loss=0.1829 [19.3 s]	dev=(HR@5:0.5982,NDCG@5:0.4465) [0.2 s] *
+INFO:root:Epoch 9     loss=0.1667 [18.6 s]	dev=(HR@5:0.6166,NDCG@5:0.4620) [0.2 s] *
+INFO:root:Epoch 10    loss=0.1550 [18.7 s]	dev=(HR@5:0.6238,NDCG@5:0.4640) [0.2 s] *
+INFO:root:Epoch 11    loss=0.1442 [18.8 s]	dev=(HR@5:0.6318,NDCG@5:0.4746) [0.2 s] *
+INFO:root:Epoch 12    loss=0.1372 [18.9 s]	dev=(HR@5:0.6354,NDCG@5:0.4782) [0.2 s] *
+INFO:root:Epoch 13    loss=0.1286 [28.1 s]	dev=(HR@5:0.6402,NDCG@5:0.4843) [0.4 s] *
+INFO:root:Epoch 14    loss=0.1224 [29.1 s]	dev=(HR@5:0.6406,NDCG@5:0.4850) [0.3 s] *
+INFO:root:Epoch 15    loss=0.1161 [25.4 s]	dev=(HR@5:0.6424,NDCG@5:0.4879) [0.4 s] *
+INFO:root:
+Best Iter(dev)=   15	 dev=(HR@5:0.6424,NDCG@5:0.4879) [333.5 s] 
+INFO:root:Load model from D:\机器学习理论课大作业\results\models\HyenaRec_ml1m_L100.pt
+INFO:root:
+Dev  After Training: (HR@5:0.6424,NDCG@5:0.4879,HR@10:0.7715,NDCG@10:0.5299,HR@20:0.8669,NDCG@20:0.5540,HR@50:0.9619,NDCG@50:0.5731)
+INFO:root:
+Test After Training: (HR@5:0.6152,NDCG@5:0.4679,HR@10:0.7477,NDCG@10:0.5109,HR@20:0.8520,NDCG@20:0.5374,HR@50:0.9538,NDCG@50:0.5578)
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\HyenaRec_ml1m_L100\rec-HyenaRec-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\HyenaRec_ml1m_L100\rec-HyenaRec-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-17 11:36:20 ---------------------------------------------
