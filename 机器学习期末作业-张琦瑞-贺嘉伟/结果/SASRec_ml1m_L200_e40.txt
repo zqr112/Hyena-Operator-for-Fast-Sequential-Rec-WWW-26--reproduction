@@ -1,0 +1,96 @@
+INFO:root:Namespace(model_name='SASRec', model_mode='')
+INFO:root:--------------------------------------------- BEGIN: 2026-12-17 16:55:31 ---------------------------------------------
+INFO:root:
+===================================
+ Arguments          | Values       
+===================================
+ batch_size         | 128         
+ data_appendix      |             
+ dataset            | MovieLens_1M
+ dropout            | 0.2         
+ early_stop         | 10          
+ emb_size           | 64          
+ epoch              | 40          
+ eval_batch_size    | 256         
+ gpu                | 0           
+ history_max        | 200         
+ l2                 | 0           
+ lr                 | 0.0002      
+ main_metric        |             
+ num_heads          | 4           
+ num_layers         | 2           
+ num_neg            | 1           
+ num_workers        | 0           
+ optimizer          | Adam        
+ random_seed        | 0           
+ save_final_results | 1           
+ test_all           | 0           
+ topk               | 5,10,20,50  
+===================================
+INFO:root:Device: cuda
+INFO:root:Load corpus from ../data\MovieLens_1M\SeqReader.pkl
+INFO:root:#params: 273664
+INFO:root:SASRec(
+  (i_embeddings): Embedding(3417, 64)
+  (p_embeddings): Embedding(201, 64)
+  (transformer_block): ModuleList(
+    (0-1): 2 x TransformerLayer(
+      (masked_attn_head): MultiHeadAttention(
+        (q_linear): Linear(in_features=64, out_features=64, bias=True)
+        (k_linear): Linear(in_features=64, out_features=64, bias=True)
+        (v_linear): Linear(in_features=64, out_features=64, bias=True)
+      )
+      (layer_norm1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout1): Dropout(p=0.2, inplace=False)
+      (linear1): Linear(in_features=64, out_features=64, bias=True)
+      (linear2): Linear(in_features=64, out_features=64, bias=True)
+      (layer_norm2): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+      (dropout2): Dropout(p=0.2, inplace=False)
+    )
+  )
+)
+INFO:root:Test Before Training: (HR@5:0.0470,NDCG@5:0.0268,HR@10:0.1008,NDCG@10:0.0439,HR@20:0.1922,NDCG@20:0.0666,HR@50:0.5023,NDCG@50:0.1271)
+INFO:root:Optimizer: Adam
+INFO:root:Epoch 1     loss=0.5025 [21.7 s]	dev=(HR@5:0.3070,NDCG@5:0.2062) [0.2 s] *
+INFO:root:Epoch 2     loss=0.3863 [15.6 s]	dev=(HR@5:0.3775,NDCG@5:0.2540) [0.1 s] *
+INFO:root:Epoch 3     loss=0.3263 [20.9 s]	dev=(HR@5:0.4389,NDCG@5:0.3082) [0.2 s] *
+INFO:root:Epoch 4     loss=0.2776 [14.8 s]	dev=(HR@5:0.5056,NDCG@5:0.3609) [0.2 s] *
+INFO:root:Epoch 5     loss=0.2446 [17.5 s]	dev=(HR@5:0.5437,NDCG@5:0.3921) [0.2 s] *
+INFO:root:Epoch 6     loss=0.2186 [16.7 s]	dev=(HR@5:0.5743,NDCG@5:0.4187) [0.1 s] *
+INFO:root:Epoch 7     loss=0.1971 [14.0 s]	dev=(HR@5:0.5911,NDCG@5:0.4376) [0.2 s] *
+INFO:root:Epoch 8     loss=0.1833 [14.2 s]	dev=(HR@5:0.6043,NDCG@5:0.4487) [0.2 s] *
+INFO:root:Epoch 9     loss=0.1695 [15.3 s]	dev=(HR@5:0.6127,NDCG@5:0.4593) [0.2 s] *
+INFO:root:Epoch 10    loss=0.1598 [15.8 s]	dev=(HR@5:0.6237,NDCG@5:0.4648) [0.2 s] *
+INFO:root:Epoch 11    loss=0.1499 [14.6 s]	dev=(HR@5:0.6328,NDCG@5:0.4739) [0.2 s] *
+INFO:root:Epoch 12    loss=0.1434 [16.3 s]	dev=(HR@5:0.6325,NDCG@5:0.4778) [0.2 s] *
+INFO:root:Epoch 13    loss=0.1353 [16.4 s]	dev=(HR@5:0.6343,NDCG@5:0.4820) [0.2 s] *
+INFO:root:Epoch 14    loss=0.1298 [16.6 s]	dev=(HR@5:0.6402,NDCG@5:0.4859) [0.2 s] *
+INFO:root:Epoch 15    loss=0.1236 [15.9 s]	dev=(HR@5:0.6407,NDCG@5:0.4894) [0.2 s] *
+INFO:root:Epoch 16    loss=0.1199 [15.7 s]	dev=(HR@5:0.6442,NDCG@5:0.4915) [0.2 s] *
+INFO:root:Epoch 17    loss=0.1138 [14.5 s]	dev=(HR@5:0.6435,NDCG@5:0.4925) [0.2 s] *
+INFO:root:Epoch 18    loss=0.1115 [14.9 s]	dev=(HR@5:0.6478,NDCG@5:0.4905) [0.2 s]
+INFO:root:Epoch 19    loss=0.1062 [15.0 s]	dev=(HR@5:0.6474,NDCG@5:0.4918) [0.2 s]
+INFO:root:Epoch 20    loss=0.1024 [15.2 s]	dev=(HR@5:0.6525,NDCG@5:0.4975) [0.2 s] *
+INFO:root:Epoch 21    loss=0.0985 [14.9 s]	dev=(HR@5:0.6485,NDCG@5:0.4953) [0.2 s]
+INFO:root:Epoch 22    loss=0.0957 [14.8 s]	dev=(HR@5:0.6447,NDCG@5:0.4934) [0.2 s]
+INFO:root:Epoch 23    loss=0.0938 [14.9 s]	dev=(HR@5:0.6500,NDCG@5:0.4975) [0.2 s]
+INFO:root:Epoch 24    loss=0.0901 [14.8 s]	dev=(HR@5:0.6474,NDCG@5:0.4957) [0.2 s]
+INFO:root:Epoch 25    loss=0.0866 [15.1 s]	dev=(HR@5:0.6459,NDCG@5:0.4938) [0.2 s]
+INFO:root:Epoch 26    loss=0.0869 [15.0 s]	dev=(HR@5:0.6412,NDCG@5:0.4902) [0.2 s]
+INFO:root:Epoch 27    loss=0.0847 [14.5 s]	dev=(HR@5:0.6487,NDCG@5:0.4967) [0.2 s]
+INFO:root:Epoch 28    loss=0.0820 [15.1 s]	dev=(HR@5:0.6483,NDCG@5:0.4970) [0.2 s]
+INFO:root:Epoch 29    loss=0.0802 [15.5 s]	dev=(HR@5:0.6475,NDCG@5:0.4938) [0.2 s]
+INFO:root:Early stop at 29 based on dev result.
+INFO:root:
+Best Iter(dev)=   20	 dev=(HR@5:0.6525,NDCG@5:0.4975) [462.5 s] 
+INFO:root:Load model from D:\机器学习理论课大作业\results\models\SASRec_ml1m_L200_e40
+INFO:root:
+Dev  After Training: (HR@5:0.6525,NDCG@5:0.4975,HR@10:0.7666,NDCG@10:0.5345,HR@20:0.8690,NDCG@20:0.5605,HR@50:0.9599,NDCG@50:0.5788)
+INFO:root:
+Test After Training: (HR@5:0.6232,NDCG@5:0.4741,HR@10:0.7474,NDCG@10:0.5145,HR@20:0.8497,NDCG@20:0.5403,HR@50:0.9566,NDCG@50:0.5618)
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\SASRec_ml1m_L200_e40\rec-SASRec-dev.csv
+INFO:root:dev Prediction results saved!
+INFO:root:Saving top-100 recommendation results to: D:\机器学习理论课大作业\results\logs\SASRec_ml1m_L200_e40\rec-SASRec-test.csv
+INFO:root:test Prediction results saved!
+INFO:root:
+--------------------------------------------- END: 2026-12-17 17:03:20 ---------------------------------------------
